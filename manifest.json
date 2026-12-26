@@ -1,0 +1,14 @@
+
+{
+  "id": "/",
+  "name": "VDevils Monitor",
+  "short_name": "VDevils",
+  "description": "Управление сайтами и мониторинг веб-студии",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101116",
+  "theme_color": "#101116",
+  "lang": "ru"
+}

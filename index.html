@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101116">
+    <meta name="description" content="VDevils Monitor — управление сайтами и мониторинг проблем">
+    <title>VDevils Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-card">
+            <div class="brand-logo">V</div>
+            <h1>VDevils <span>Monitor</span></h1>
+            <p class="muted">Панель управления веб-студией</p>
+
+            <div class="auth-tabs">
+                <button id="loginTab" class="auth-tab active">Вход</button>
+                <button id="registerTab" class="auth-tab">Регистрация</button>
+            </div>
+
+            <form id="authForm">
+                <label for="authEmail">Электронная почта</label>
+                <input id="authEmail" type="email" placeholder="name@example.com" required>
+
+                <label for="authPassword">Пароль</label>
+                <input id="authPassword" type="password" placeholder="Минимум 6 символов" minlength="6" required>
+
+                <button id="authSubmit" class="primary-btn full-btn" type="submit">Войти</button>
+            </form>
+
+            <p id="authMessage" class="message"></p>
+        </div>
+    </div>
+
+    <div id="appScreen" class="app-screen hidden">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo small-logo">V</div>
+                <div>
+                    <strong>VDevils</strong>
+                    <span>MONITOR</span>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-page="dashboard">
+                    <span>⌂</span> Главная
+                </button>
+                <button class="nav-item" data-page="sites">
+                    <span>▣</span> Мои сайты
+                </button>
+                <button class="nav-item" data-page="clients">
+                    <span>♙</span> Клиенты
+                </button>
+                <button class="nav-item" data-page="automatic">
+                    <span>⌁</span> Автоошибки
+                    <span id="autoBadge" class="nav-badge hidden">0</span>
+                </button>
+                <button class="nav-item" data-page="requests">
+                    <span>✉</span> Обращения
+                    <span id="requestBadge" class="nav-badge hidden">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div id="userEmail" class="user-email"></div>
+                <button id="logoutBtn" class="logout-btn">↪ Выйти</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="eyebrow">VDEVILS / WORKSPACE</div>
+                    <h2 id="pageTitle">Главная</h2>
+                </div>
+                <div class="topbar-right">
+                    <span class="online-dot"></span>
+                    <span class="muted small-text">Облачная база</span>
+                </div>
+            </header>
+
+            <div id="notice" class="notice hidden"></div>
+
+            <section id="dashboardPage" class="page">
+                <div class="welcome-block">
+                    <div>
+                        <div class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div>
+                        <h1>Добро пожаловать!</h1>
+                        <p class="muted">Здесь собрана информация о твоей веб-студии.</p>
+                    </div>
+                    <button class="primary-btn" id="dashboardAddSite">+ Добавить сайт</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-icon">▣</span>
+                        <div class="stat-value" id="statSites">0</div>
+                        <div class="stat-label">Всего сайтов</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">♙</span>
+                        <div class="stat-value" id="statClients">0</div>
+                        <div class="stat-label">Клиентов</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon warning-icon">⌁</span>
+                        <div class="stat-value" id="statAuto">0</div>
+                        <div class="stat-label">Автоошибок</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon blue-icon">✉</span>
+                        <div class="stat-value" id="statRequests">0</div>
+                        <div class="stat-label">Обращений</div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Последние проблемы</h3>
+                        <p class="muted">Ошибки и обращения, требующие внимания</p>
+                    </div>
+                </div>
+                <div id="recentIssues" class="items-list"></div>
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Мои сайты</h3>
+                        <p class="muted">Последние добавленные проекты</p>
+                    </div>
+                    <button class="text-btn" data-goto="sites">Все сайты →</button>
+                </div>
+                <div id="recentSites" class="items-list"></div>
+            </section>
+
+            <section id="sitesPage" class="page hidden">
+                <div class="section-heading">
+                    <div>
+                        <h3>Мои сайты</h3>
+                        <p class="muted">Управление сайтами клиентов</p>
+                    </div>
+                    <button class="primary-btn" id="addSiteBtn">+ Добавить сайт</button>
+                </div>
+                <div id="sitesList" class="items-list"></div>
+            </section>
+
+            <section id="clientsPage" class="page hidden">
+                <div class="section-heading">
+                    <div>
+                        <h3>Клиенты</h3>
+                        <p class="muted">Контактная информация и проекты</p>
+                    </div>
+                    <button class="primary-btn" id="addClientBtn">+ Добавить клиента</button>
+                </div>
+                <div id="clientsList" class="items-list"></div>
+            </section>
+
+            <section id="automaticPage" class="page hidden">
+                <div class="section-heading">
+                    <div>
+                        <h3>Автоматические проблемы</h3>
+                        <p class="muted">Проблемы, обнаруженные системой мониторинга</p>
+                    </div>
+                </div>
+                <div id="automaticList" class="items-list"></div>
+            </section>
+
+            <section id="requestsPage" class="page hidden">
+                <div class="section-heading">
+                    <div>
+                        <h3>Обращения клиентов</h3>
+                        <p class="muted">Заявки и сообщения от клиентов</p>
+                    </div>
+                    <button class="primary-btn" id="addRequestBtn">+ Создать обращение</button>
+                </div>
+                <div id="requestsList" class="items-list"></div>
+            </section>
+        </main>
+
+        <nav class="mobile-nav">
+            <button class="mobile-nav-item active" data-page="dashboard">
+                <span>⌂</span><small>Главная</small>
+            </button>
+            <button class="mobile-nav-item" data-page="sites">
+                <span>▣</span><small>Сайты</small>
+            </button>
+            <button class="mobile-nav-item" data-page="clients">
+                <span>♙</span><small>Клиенты</small>
+            </button>
+            <button class="mobile-nav-item" data-page="automatic">
+                <span>⌁</span><small>Ошибки</small>
+            </button>
+            <button class="mobile-nav-item" data-page="requests">
+                <span>✉</span><small>Заявки</small>
+            </button>
+        </nav>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle">Добавить</h3>
+                <button id="modalClose" class="close-btn">×</button>
+            </div>
+            <form id="modalForm">
+                <div id="modalFields"></div>
+                <p id="modalError" class="message"></p>
+                <div class="modal-actions">
+                    <button type="button" id="modalCancel" class="secondary-btn">Отмена</button>
+                    <button type="submit" class="primary-btn">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="loading" class="loading-screen">
+        <div class="brand-logo">V</div>
+        <p>VDevils Monitor</p>
+        <span class="muted">Загрузка...</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
